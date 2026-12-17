@@ -665,12 +665,13 @@
     <!-- iPad / Mobile Compact Top Bar -->
     <div class="mobile-top-bar">
       <div class="mobile-status">
+        <button class="mobile-pill" onclick="openGameSwitcher()" style="background:#b51d1a; color:#fff; border-color:#82100d;">🏠 换游戏</button>
         <span id="mobTurnDot" class="turn-dot red"></span>
         <span id="mobTurnText">轮到您走棋（红方）</span>
       </div>
       <div class="mobile-meta">
         <button id="mobDiffPill" class="mobile-pill">难度：休闲 ▾</button>
-        <span class="mobile-ver">v1.3</span>
+        <span class="mobile-ver">v2.0</span>
       </div>
     </div>
 
@@ -694,8 +695,9 @@
       <div class="side-panel-inner">
       <div class="title-bar">
         <h1>中国象棋</h1>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="subtitle-tag">单机人机 · v1.3</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button class="subtitle-tag" onclick="openGameSwitcher()" style="cursor:pointer; border:1px solid #caa974; background:#b51d1a; color:#fff;">🏠 换游戏</button>
+          <span class="subtitle-tag">v2.0</span>
           <button id="btnClosePanel" class="panel-close-btn">完成</button>
         </div>
       </div>
@@ -768,6 +770,19 @@
       </div>
       </div>
     </aside>
+  </div>
+
+  <!-- Game Switcher Modal -->
+  <div id="switchOverlay" class="modal-overlay">
+    <div class="modal-box">
+      <h2 class="modal-title" style="font-size:30px;">切换游戏</h2>
+      <p class="modal-text" style="font-size:16px; margin-bottom:18px;">随时可以切换棋类或棋牌游戏</p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-hint" onclick="location.href='./doudizhu.html'">🃏 去玩 斗地主</button>
+        <button class="btn btn-primary" onclick="location.href='./index.html'">🏠 返回棋牌大厅</button>
+        <button class="btn btn-secondary" onclick="closeGameSwitcher()">继续下中国象棋</button>
+      </div>
+    </div>
   </div>
 
   <!-- Result / Confirm Modal -->
@@ -2249,6 +2264,16 @@
       } else {
         resetGame();
       }
+    });
+
+    function openGameSwitcher() {
+      document.getElementById('switchOverlay').classList.add('show');
+    }
+    function closeGameSwitcher() {
+      document.getElementById('switchOverlay').classList.remove('show');
+    }
+    document.getElementById('switchOverlay').addEventListener('click', (e) => {
+      if (e.target.id === 'switchOverlay') closeGameSwitcher();
     });
 
     // Modal helpers

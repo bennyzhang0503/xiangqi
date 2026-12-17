@@ -1,7 +1,9 @@
-const CACHE_NAME = 'xiangqi-elder-v4';
+const CACHE_NAME = 'xiangqi-elder-v5';
 const ASSETS = [
   './',
   './index.html',
+  './xiangqi.html',
+  './doudizhu.html',
   './manifest.webmanifest',
   './apple-touch-icon.png',
   './icon-512.png'
@@ -27,7 +29,6 @@ self.addEventListener('fetch', (event) => {
     (event.request.headers.get('accept') || '').includes('text/html');
 
   if (isHTML) {
-    // 联网时优先获取最新版页面，断网时自动回退到离线缓存
     event.respondWith(
       fetch(event.request).then((resp) => {
         if (resp && resp.status === 200) {
