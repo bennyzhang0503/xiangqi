@@ -459,6 +459,18 @@
       flex: 1;
     }
 
+    .side-panel-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-top-bar,
+    .mobile-bottom-bar,
+    .panel-close-btn {
+      display: none;
+    }
+
     @media (max-width: 1220px) and (min-width: 981px) {
       .side-panel {
         width: 292px;
@@ -474,21 +486,153 @@
     }
 
     @media (max-width: 980px) {
+      html, body {
+        height: 100%;
+        height: 100dvh;
+        overflow: hidden;
+      }
       .app-container {
+        height: 100%;
+        height: 100dvh;
+        min-height: 0;
         flex-direction: column;
-        justify-content: flex-start;
-        padding: calc(8px + env(safe-area-inset-top)) 8px calc(16px + env(safe-area-inset-bottom));
-        gap: 12px;
+        justify-content: space-between;
+        align-items: center;
+        padding: calc(4px + env(safe-area-inset-top)) 4px calc(6px + env(safe-area-inset-bottom));
+        gap: 4px;
+      }
+      .mobile-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 920px;
+        padding: 6px 12px;
+        background: rgba(247, 239, 225, 0.96);
+        border: 1.5px solid #8c5a34;
+        border-radius: 10px;
+        flex-shrink: 0;
+        gap: 8px;
+      }
+      .mobile-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--text-main);
+        min-width: 0;
+      }
+      .mobile-status span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mobile-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .mobile-pill {
+        font-size: 13px;
+        font-weight: 700;
+        background: #ead7b7;
+        color: #5b3a22;
+        border: 1px solid #c9a774;
+        border-radius: 16px;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .mobile-ver {
+        font-size: 12px;
+        color: #7b6451;
+        font-weight: 600;
       }
       .board-stage {
-        padding: 8px;
-        border-radius: 12px;
+        padding: 5px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+      .mobile-bottom-bar {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        width: 100%;
+        max-width: 920px;
+        padding: 6px;
+        background: rgba(247, 239, 225, 0.96);
+        border: 1.5px solid #8c5a34;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+      .mob-btn {
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 9px 4px;
+        border-radius: 8px;
+        border: 1px solid #caa974;
+        background: #fdf6e9;
+        color: #3a2415;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mob-btn:disabled {
+        opacity: 0.45;
+      }
+      .mob-btn.primary {
+        background: var(--accent-red);
+        color: #fff;
+        border-color: #82100d;
+      }
+      .mob-btn.hint {
+        background: #276e4a;
+        color: #fff;
+        border-color: #1c5437;
       }
       .side-panel {
+        display: none;
+        position: fixed;
+        inset: 0;
         width: 100%;
-        max-width: 760px;
-        padding: 14px;
-        gap: 10px;
+        max-width: none;
+        background: rgba(20, 12, 7, 0.72);
+        border: none;
+        border-radius: 0;
+        padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+        z-index: 80;
+        overflow-y: auto;
+        align-items: center;
+        justify-content: center;
+      }
+      .side-panel.open {
+        display: flex;
+      }
+      .side-panel-inner {
+        width: 100%;
+        max-width: 520px;
+        background: var(--bg-panel);
+        border: 2px solid #8c5a34;
+        border-radius: 16px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: var(--shadow-soft);
+      }
+      .panel-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #e8d3af;
+        color: #3a2415;
+        border: 1px solid #caa974;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
       }
       .title-bar h1 {
         font-size: 24px;
@@ -511,13 +655,25 @@
         padding: 11px 8px;
       }
       .history-list {
-        height: 86px;
+        height: 110px;
       }
     }
   </style>
 </head>
 <body>
   <div class="app-container">
+    <!-- iPad / Mobile Compact Top Bar -->
+    <div class="mobile-top-bar">
+      <div class="mobile-status">
+        <span id="mobTurnDot" class="turn-dot red"></span>
+        <span id="mobTurnText">轮到您走棋（红方）</span>
+      </div>
+      <div class="mobile-meta">
+        <button id="mobDiffPill" class="mobile-pill">难度：休闲 ▾</button>
+        <span class="mobile-ver">v1.3</span>
+      </div>
+    </div>
+
     <div class="board-stage">
       <div class="board-inner">
         <canvas id="boardCanvas"></canvas>
@@ -525,10 +681,23 @@
       </div>
     </div>
 
-    <aside class="side-panel">
+    <!-- iPad / Mobile Compact Bottom Dock -->
+    <div class="mobile-bottom-bar">
+      <button id="mobBtnUndo" class="mob-btn" disabled>↩ 悔棋</button>
+      <button id="mobBtnHint" class="mob-btn hint">💡 提示</button>
+      <button id="mobBtnMenu" class="mob-btn">🎯 难度/棋谱</button>
+      <button id="mobBtnVoice" class="mob-btn">🗣️ 语音</button>
+      <button id="mobBtnNew" class="mob-btn primary">🔄 新局</button>
+    </div>
+
+    <aside class="side-panel" id="sidePanel">
+      <div class="side-panel-inner">
       <div class="title-bar">
         <h1>中国象棋</h1>
-        <span class="subtitle-tag">单机人机 · v1.2</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="subtitle-tag">单机人机 · v1.3</span>
+          <button id="btnClosePanel" class="panel-close-btn">完成</button>
+        </div>
       </div>
 
       <div class="status-card">
@@ -596,6 +765,7 @@
         <span>胜 <strong id="statWin" style="color:#b51d1a;">0</strong></span>
         <span>负 <strong id="statLoss" style="color:#222;">0</strong></span>
         <span>和 <strong id="statDraw" style="color:#6c5749;">0</strong></span>
+      </div>
       </div>
     </aside>
   </div>
@@ -1395,30 +1565,26 @@
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const isStacked = vw <= 980;
-      const isTabletPortrait = isStacked && vw >= 600;
-      const sidePanelSpace = vw <= 1220 ? 336 : 386;
+      const sidePanelSpace = vw <= 1220 ? 332 : 382;
 
       let maxH, maxW, padRatio;
-      if (isTabletPortrait) {
-        // iPad 竖屏：棋盘尽量铺满屏幕宽度并占据大面积高度，方便长辈看清与点选
-        maxW = vw - 28;
-        maxH = Math.max(vh * 0.75, 680);
-        padRatio = 0.66;
-      } else if (isStacked) {
-        // 手机竖屏
-        maxW = vw - 24;
-        maxH = vh * 0.66;
-        padRatio = 0.60;
+      if (isStacked) {
+        // iPad / 手机竖屏全屏模式：减去顶部精简状态条与底部快捷栏，让棋盘几乎占满整个屏幕
+        const topBarH = document.querySelector('.mobile-top-bar')?.offsetHeight || 44;
+        const botBarH = document.querySelector('.mobile-bottom-bar')?.offsetHeight || 54;
+        maxW = vw - 20;
+        maxH = Math.max(320, vh - topBarH - botBarH - 30);
+        padRatio = 0.56;
       } else {
-        // iPad 横屏 & 电脑桌面：棋盘尽量吃满整个可视高度
+        // iPad 横屏 & 电脑桌面：棋盘吃满整个可视高度
         maxW = vw - sidePanelSpace;
-        maxH = vh - 36;
-        padRatio = 0.68;
+        maxH = vh - 32;
+        padRatio = 0.66;
       }
 
       const cellByH = Math.floor(maxH / (9 + padRatio * 2));
       const cellByW = Math.floor(maxW / (8 + padRatio * 2));
-      CELL = Math.max(34, Math.min(112, cellByH, cellByW));
+      CELL = Math.max(34, Math.min(120, cellByH, cellByW));
       PAD_X = Math.round(CELL * padRatio);
       PAD_Y = Math.round(CELL * padRatio);
       PIECE_R = Math.round(CELL * 0.45);
@@ -1782,6 +1948,27 @@
       btnUndo.disabled = state.isAIThinking || state.history.length === 0;
       btnHint.disabled = state.isAIThinking || state.gameOver || state.turn !== RED;
 
+      // Sync iPad / Mobile compact bars
+      const mobDot = document.getElementById('mobTurnDot');
+      const mobText = document.getElementById('mobTurnText');
+      const mobDiffPill = document.getElementById('mobDiffPill');
+      const mobUndo = document.getElementById('mobBtnUndo');
+      const mobHint = document.getElementById('mobBtnHint');
+      const diffNameMap = { beginner: '入门', casual: '休闲', standard: '标准', hard: '挑战' };
+      if (mobDot && mobText) {
+        mobDot.className = turnDot.className;
+        if (state.inCheckSide === RED && !state.gameOver) {
+          mobText.textContent = '⚠️ 您被将军了！';
+        } else if (state.inCheckSide === BLACK && !state.gameOver) {
+          mobText.textContent = '🔥 正在将军黑方！';
+        } else {
+          mobText.textContent = turnText.textContent;
+        }
+      }
+      if (mobDiffPill) mobDiffPill.textContent = `难度：${diffNameMap[state.difficulty]} ▾`;
+      if (mobUndo) mobUndo.disabled = btnUndo.disabled;
+      if (mobHint) mobHint.disabled = btnHint.disabled;
+
       // Update difficulty active state
       document.querySelectorAll('.diff-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.level === state.difficulty);
@@ -2004,11 +2191,13 @@
 
     // Voice toggle
     const btnVoice = document.getElementById('btnVoice');
+    const mobBtnVoice = document.getElementById('mobBtnVoice');
     function syncVoiceButton() {
       btnVoice.textContent = voice.enabled ? '🗣️ 语音：开' : '🔇 语音：关';
+      if (mobBtnVoice) mobBtnVoice.textContent = voice.enabled ? '🗣️ 语音' : '🔇 静音';
     }
     syncVoiceButton();
-    btnVoice.addEventListener('click', () => {
+    function toggleVoice() {
       voice.enabled = !voice.enabled;
       try { localStorage.setItem('xiangqi_elder_voice', voice.enabled ? 'on' : 'off'); } catch (_) {}
       syncVoiceButton();
@@ -2017,7 +2206,23 @@
       } else {
         voice.stop();
       }
+    }
+    btnVoice.addEventListener('click', toggleVoice);
+    if (mobBtnVoice) mobBtnVoice.addEventListener('click', toggleVoice);
+
+    // iPad / Mobile bar bindings & drawer toggle
+    const sidePanelEl = document.getElementById('sidePanel');
+    const openPanelDrawer = () => sidePanelEl.classList.add('open');
+    const closePanelDrawer = () => sidePanelEl.classList.remove('open');
+    document.getElementById('mobDiffPill')?.addEventListener('click', openPanelDrawer);
+    document.getElementById('mobBtnMenu')?.addEventListener('click', openPanelDrawer);
+    document.getElementById('btnClosePanel')?.addEventListener('click', closePanelDrawer);
+    sidePanelEl?.addEventListener('click', (e) => {
+      if (e.target === sidePanelEl) closePanelDrawer();
     });
+    document.getElementById('mobBtnUndo')?.addEventListener('click', () => document.getElementById('btnUndo').click());
+    document.getElementById('mobBtnHint')?.addEventListener('click', () => document.getElementById('btnHint').click());
+    document.getElementById('mobBtnNew')?.addEventListener('click', () => document.getElementById('btnNewGame').click());
 
     // New Game
     function resetGame(announce = true) {
