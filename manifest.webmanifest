@@ -1,0 +1,25 @@
+{
+  "name": "中国象棋 · 适老单机对战版",
+  "short_name": "中国象棋",
+  "description": "专为长辈设计的单机人机对战中国象棋，支持4档可调难度与中文语音播报，离线可玩。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b1d14",
+  "theme_color": "#2b1d14",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
