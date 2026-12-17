@@ -1,4 +1,4 @@
-const CACHE_NAME = 'xiangqi-elder-v5';
+const CACHE_NAME = 'xiangqi-elder-v6';
 const ASSETS = [
   './',
   './index.html',
